@@ -232,3 +232,34 @@ TAO 不等于传统论坛，也不等于单纯短视频 APP。核心产品循环
 7. 审计完成后再落 RN 页面结构、API 契约和代码集成。
 
 不要在本轮仅创建空壳服务或大量空目录。先以源码证据定案，再一次性集成完整业务能力。
+
+
+## 15. 首轮仓库证据补充（2026-12-22）
+
+以下是本轮通过 GitHub 仓库元数据和原始文件取得的证据，仍不等于完整源码/测试审计：
+
+| 项目 | 已核实证据 | 当前判断 |
+|---|---|---|
+| BBS-GO | 当前默认分支 master；GitHub 仓库许可证元数据为 GPL-3.0；原始 LICENSE 文件正文为 GNU GPL v3；仓库有 Go 后端与 Vue/Nuxt 前端说明 | 许可证基线已核实为 GPL-3.0；用户所述商业授权需与当前代码版本、权利主体和授权范围逐项对应。不能将历史发布讨论中的其他许可表述覆盖当前 LICENSE |
+| PaoPao-CE | 默认分支 main；MIT；README 显示 Go/Gin、Vue 3、MySQL/PostgreSQL/SQLite、Redis、Meilisearch、多种对象存储、Docker/Compose 部署 | 值得列为 BBS-GO 的直接对比对象；仍需审查数据模型、功能完整度、测试和真实部署 |
+| Togather | package.json 声明 AGPL-3.0-or-later；Expo SDK 54 / React Native 0.81.5；使用 Convex/Auth、Stripe 等依赖；有 build/test/lint/E2E 脚本 | RN 页面/交互可研究，但后端身份与数据层不能直接带入；AGPL 合规评估优先 |
+| SportChat | package.json 声明 MIT；版本 0.1.0；提供 build/test/typecheck 脚本 | 领域模型与 RN starter 值得参考；项目自述仍在稳定性和测试完善阶段，不作为生产底座 |
+| Ocelot.Social | 仓库有 Feed、分组权限、活动、私信/群聊、LiveKit 视频通话、治理后台、11 种语言等功能说明；GitHub API 未返回 SPDX 许可证 | 功能覆盖值得重点拆解；LICENSE 文件路径未能按预期取得，许可保持 NOT VERIFIED，未核实前不得复制代码 |
+| Eventyay | GitHub 仓库元数据 Apache-2.0；README 描述活动票务、报名、议程、签到、组织者后台、REST API、插件 | 可作为活动运营子系统的候选；需确认当前 dev/main 分支差异和 API/数据模型后再决定是否复用 |
+| Discourse | GitHub 仓库元数据 GPL-2.0；成熟社区讨论平台，内置实时聊天和扩展生态 | 适合研究治理、审核和插件设计；Ruby 技术栈与 TAO Go 服务边界不匹配，不建议整体嵌入 |
+| LiveKit | GitHub 仓库元数据 Apache-2.0；Go 实时通信服务端 | 仅在 TAO 启动语音/视频能力时作为基础设施候选 |
+| FlashList | GitHub 仓库元数据 MIT；React Native 高性能列表组件 | RN 列表候选；瀑布流具体能力必须按锁定版本实测 |
+| Flyer React Native Chat UI | 仓库说明明确提示目前不再维护；最近提交较旧 | 不列入可复用候选，只可阅读其 UI 模式，不得作为 TAO 依赖 |
+
+### 15.1 必须特别处理的许可证事实
+
+BBS-GO 当前仓库 LICENSE 原文是 GPL-3.0。用户此前表示已取得商业授权，因此合同不再要求重新取得授权；但正式复制/分发前必须将商业授权文件与实际使用的仓库 commit、版本、被授权主体、允许的修改/分发/闭源范围、期限及第三方依赖许可做匹配核验。GPL 仓库元数据和单独商业授权文件是两类证据，不能相互替代。
+
+### 15.2 下一轮审计优先级调整
+
+1. PaoPao-CE 与 BBS-GO：做一次并列、同维度源码审计，最终只选一个社区主底座，或明确一个主底座加少量隔离适配组件。
+2. Ocelot.Social：优先拆解圈子角色、群组、活动、Feed、消息和治理数据模型；先解决许可证证据。
+3. Eventyay：审计活动/报名/签到能力是否可通过 API 作为独立活动服务复用。
+4. Togather：优先审计 RN 页面、导航、群组和活动流程；隔离 Convex/Auth/支付实现。
+5. LiveKit + FlashList：锁定版本并做最小技术验证。
+6. SportChat：只提取活动/RSVP/签到领域模型和客户端流程，不将其 0.1.0 状态误判为成熟产品。
